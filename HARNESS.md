@@ -65,12 +65,12 @@ agy
 │   ├── notes/                         subagent 출력 로그 저장소
 │   │
 │   ├── agents/                        ── Subagent 6개 ──
-│   │   ├── explorer.md                 gemini-2.5-flash · read-only · 코드베이스 인덱싱
-│   │   ├── planner.md                  gemini-2.5-pro   · read-only · Plans.md 분해
-│   │   ├── coder.md                    gemini-2.5-flash · edit OK  · 한 Phase 구현
-│   │   ├── tester.md                   gemini-2.5-flash · tests/만 · 테스트 작성/실행
-│   │   ├── reviewer.md                 gemini-2.5-pro   · read-only · 4-lens 게이트
-│   │   └── documenter.md               gemini-2.5-flash · doc edit · 문서 동기화
+│   │   ├── explorer.md                 gemini-3.5-flash · read-only · 코드베이스 인덱싱
+│   │   ├── planner.md                  gemini-3.5-pro   · read-only · Plans.md 분해
+│   │   ├── coder.md                    gemini-3.5-flash · edit OK  · 한 Phase 구현
+│   │   ├── tester.md                   gemini-3.5-flash · tests/만 · 테스트 작성/실행
+│   │   ├── reviewer.md                 gemini-3.5-pro   · read-only · 4-lens 게이트
+│   │   └── documenter.md               gemini-3.5-flash · doc edit · 문서 동기화
 │   │
 │   ├── skills/                        ── Skill 6개 (verb) ──
 │   │   ├── plan/SKILL.md               /plan       — 요구사항 → Plans.md
@@ -115,14 +115,14 @@ agy
 
 | Subagent | 모델 | 권한 | 역할 |
 |---|---|---|---|
-| **explorer** | gemini-2.5-flash | Read, Grep, Glob, Bash (read-only) | 코드 인덱싱. 작업 시작 전 한 페이지 매핑 |
-| **planner** | **gemini-2.5-pro** | Read, Grep, Glob | Phase 분해. Plans.md 초안 |
-| **coder** | gemini-2.5-flash | Read, Edit, Write, Grep, Glob, Bash | 한 Phase 만 minimal-diff 구현 |
-| **tester** | gemini-2.5-flash | Read, Edit, Write, Grep, Glob, Bash | tests/ 만 edit. 프로덕션 버그 발견 시 coder 로 escalate |
-| **reviewer** | **gemini-2.5-pro** | Read, Grep, Glob, Bash | 4관점 검토. **Python/Django/FastAPI/Airflow 도메인 지식** 포함 |
-| **documenter** | gemini-2.5-flash | Read, Edit, Write, Grep, Glob, Bash | README/CHANGELOG/ADR 동기화 |
+| **explorer** | gemini-3.5-flash | Read, Grep, Glob, Bash (read-only) | 코드 인덱싱. 작업 시작 전 한 페이지 매핑 |
+| **planner** | **gemini-3.5-pro** | Read, Grep, Glob | Phase 분해. Plans.md 초안 |
+| **coder** | gemini-3.5-flash | Read, Edit, Write, Grep, Glob, Bash | 한 Phase 만 minimal-diff 구현 |
+| **tester** | gemini-3.5-flash | Read, Edit, Write, Grep, Glob, Bash | tests/ 만 edit. 프로덕션 버그 발견 시 coder 로 escalate |
+| **reviewer** | **gemini-3.5-pro** | Read, Grep, Glob, Bash | 4관점 검토. **Python/Django/FastAPI/Airflow 도메인 지식** 포함 |
+| **documenter** | gemini-3.5-flash | Read, Edit, Write, Grep, Glob, Bash | README/CHANGELOG/ADR 동기화 |
 
-**모델 분배 철학**: 결정이 비싼 단계 = gemini-2.5-pro (planner, reviewer). 실행 = gemini-2.5-flash. 토큰 vs 품질 절충.
+**모델 분배 철학**: 결정이 비싼 단계 = gemini-3.5-pro (planner, reviewer). 실행 = gemini-3.5-flash. 토큰 vs 품질 절충.
 
 ### Layer 3 — Skill 6개 (verb)
 
@@ -195,7 +195,7 @@ Antigravity CLI 가 어떤 도구(Bash, Edit, Write)를 호출하기 **직전에
    ⛔ STOP — diff 요약 확인
 
 3. > /review
-   → reviewer(gemini-2.5-pro) 4관점 + 스택 특화 검토
+   → reviewer(gemini-3.5-pro) 4관점 + 스택 특화 검토
    ⛔ STOP — verdict 확인 (APPROVE / CHANGES / BLOCK)
 
 4. > /release    ← 직접 타이핑 (자동호출 잠겨있음)
@@ -309,7 +309,7 @@ Antigravity CLI 가 컨텍스트 ~95% 차면 자동 압축. 메인 세션 / suba
 | 단순 채팅 | 1x |
 | `/plan` (planner+explorer 한 번씩) | 2-3x |
 | `/work` 1 Phase | 1.5-2x |
-| `/review` (gemini-2.5-pro) | 2x |
+| `/review` (gemini-3.5-pro) | 2x |
 | `/release` (documenter + 명령) | 1x |
 | `/orchestrator` 한 Phase 풀로 | 5-6x |
 
@@ -324,7 +324,7 @@ Antigravity CLI 가 컨텍스트 ~95% 차면 자동 압축. 메인 세션 / suba
 | `/plan` 쳐도 그냥 응답 | `.gemini/skills/plan/SKILL.md` 누락 또는 frontmatter 깨짐. agy 재시작 |
 | Project agents 가 `/agents` 에 안 보임 | `cd <your-workspace>` 안에서 `agy` 띄웠는지 확인 |
 | Coder 가 production 코드 마음대로 고침 | Plans.md 의 Phase 정의가 모호. Acceptance bullet 더 구체화 |
-| Reviewer 가 칭찬만 함 | reviewer.md frontmatter `model: gemini-2.5-pro` 인지 확인. 강화된 reviewer 적용 위해 세션 재시작 |
+| Reviewer 가 칭찬만 함 | reviewer.md frontmatter `model: gemini-3.5-pro` 인지 확인. 강화된 reviewer 적용 위해 세션 재시작 |
 | Hook 이 안 막음 | `chmod +x .gemini/hooks/*.sh`, `settings.local.json` 의 `hooks.PreToolUse` 확인 |
 | `git push --force` 가 차단됨 | 의도된 동작. fresh 브랜치로 push 또는 사용자가 직접 명령 실행 |
 | `.env` 쓰기 차단됨 | 의도된 동작. 직접 편집 |
@@ -367,7 +367,7 @@ rm ~/Projects/<workspace>/GEMINI.md ~/Projects/<workspace>/HARNESS.md
 name: <name>
 description: 언제 호출되는지. PROACTIVELY 키워드 권장
 tools: Read, Grep, Glob, Bash    # 콤마 구분 (subagent)
-model: gemini-2.5-flash | gemini-2.5-pro
+model: gemini-3.5-flash | gemini-3.5-pro
 ---
 ```
 세션 재시작 후 `/agents` 에 노출.
@@ -395,7 +395,7 @@ disable-model-invocation: true   # 사이드이펙트 있으면
 
 - **"개발자 0명" 은 거짓말.** Plan 검토 + Review 게이트 통과 결정은 사람.
 - Subagent 끼리 의견 어긋남 발생 가능. 그래서 모든 단계에 STOP 게이트.
-- **Plan 이 부실하면 모든 게 부실.** Planner(gemini-2.5-pro) 에 시간 더 쓰는 게 항상 이득.
+- **Plan 이 부실하면 모든 게 부실.** Planner(gemini-3.5-pro) 에 시간 더 쓰는 게 항상 이득.
 - 멀티-서브프로젝트 동시 변경은 하네스가 잘 못 다룸. 한 번에 한 저장소.
 - 토스 R&D PM-only 케이스는 가능한 워크플로우의 **상한**, 평균이 아님. 평균은 70% Coder 가 채우고 30% 사람이 패치.
 

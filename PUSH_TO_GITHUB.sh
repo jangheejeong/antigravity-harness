@@ -73,13 +73,13 @@ Plan → Work → Review → Release loop tuned for Python / Django /
 FastAPI / Airflow projects on Antigravity CLI v1.1+.
 
 Components:
-- agents: explorer, planner (gemini-2.5-pro), coder, tester, reviewer (gemini-2.5-pro), documenter
+- agents: explorer, planner (gemini-3.5-pro), coder, tester, reviewer (gemini-3.5-pro), documenter
 - skills: /plan, /work, /review, /release (locked), /setup, /orchestrator
 - hooks: block-destructive, protect-secrets
 - scripts: run_phase.py for context-isolated phase execution
 - docs: REQUIREMENTS / ADR / DOC_SYNC_POLICY templates
 
-Reviewer (gemini-2.5-pro) applies a 4-lens × 4-stack matrix with stack-specific
+Reviewer (gemini-3.5-pro) applies a 4-lens × 4-stack matrix with stack-specific
 checks for Django ORM N+1, FastAPI async/sync mixing, Airflow
 idempotency and DAG pitfalls, plus Pythonic patterns.
 

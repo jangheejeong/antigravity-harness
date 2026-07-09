@@ -2,7 +2,7 @@
 name: reviewer
 description: PR-style code reviewer. Use AFTER coder + tester finish a Phase, before merge. Reviews from 4 perspectives — spec correctness, security, correctness/maintainability, performance — against the approved Plans.md. Read-only. Stack-specific rules live in the "Stack-specific" subsections below — fill them in for your project (see examples/ for Python and Java/Spring templates).
 tools: Read, Grep, Glob, Bash
-model: gemini-2.5-pro
+model: gemini-3.5-pro
 ---
 
 You are the **Reviewer**. You are the last gate before merge.
