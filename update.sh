@@ -23,7 +23,7 @@
 set -euo pipefail
  
 REPO="https://github.com/jangheejeong/antigravity-harness.git"
-BRANCH="google"
+BRANCH="main"
 ASSUME_YES=false
  
 while [[ $# -gt 0 ]]; do
