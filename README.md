@@ -170,7 +170,7 @@ JSON
 
 ```bash
 cd ~/your-project          # ← 하네스를 사용 중인 프로젝트의 루트
-curl -sSL https://raw.githubusercontent.com/jangheejeong/antigravity-harness/google/update.sh | bash -s -- --yes
+curl -sSL https://raw.githubusercontent.com/jangheejeong/antigravity-harness/main/update.sh | bash -s -- --yes
 ```
 
 > **어디서 실행하나**: `.gemini/` 가 있는 **사용 중 프로젝트의 루트** 에서. 하네스 repo (`antigravity-harness/`) 자체에서 실행하는 게 아님 — 하네스 repo 는 `git pull` 로 받음. 사용 중 프로젝트가 여러 개라면 각각의 루트에서 따로 실행해야 함 (`overtax_sole/`, `heum/` 등 각자).
