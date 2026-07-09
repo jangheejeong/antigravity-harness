@@ -1,0 +1,36 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
+*.swp
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+
+# Local Gemini CLI state (don't commit)
+.gemini/notes/
+.gemini/worktrees/
+.gemini/state/
+.gemini/settings.local.json     # personal settings, use settings.json for shared
+*.bak.*
+
+# Logs
+*.log
+
+# Secrets - NEVER commit these. The protect-secrets hook also blocks writes.
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials.json
+*credentials*
+.mcp.json
+*.tmp
